@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EvenCharPermPoly.perm_criterion_kernel_trace",
+    "EvenCharPermPoly.not_perm_of_even_quot_and_singular",
+    "EvenCharPermPoly.finrank_relations_of_perm",
+    "EvenCharPermPoly.perm_criterion_trace_form",
+    "EvenCharPermPoly.perm_criterion_coprime",
+    "EvenCharPermPoly.perm_rank_one_iff",
+    "EvenCharPermPoly.perm_rank_two_trace_ker_iff",
+    "EvenCharPermPoly.perm_singular_rank_two_iff",
+    "EvenCharPermPoly.perm_subfield_kernel_iff",
+    "EvenCharPermPoly.perm_trace_construction_iff",
+    "EvenCharPermPoly.pi_image_subspace_iff",
+    "EvenCharPermPoly.perm_k1_classification",
+    "EvenCharPermPoly.perm_k1_artin_schreier_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

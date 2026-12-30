@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Permutation Polynomials Involving Linear Maps in Even Characteristic (arXiv:2612.46533)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of Ruikai Chen
+    (arXiv:2612.46533), establishing general criteria, explicit characterizations,
+    subspace classification for the inversion-power map x -> x^(-(q+1)), and the
+    complete classification for k = 1 of permutation polynomials of the form
+    A(x) + L(x^(q^k + 1)) over finite fields F_{q^n} of even characteristic.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T06", "11T55", "12E20"]
+
+sources:
+  - title: "A class of permutation polynomials involving linear maps in even characteristic"
+    authors:
+      - "Ruikai Chen"
+    id: "arXiv:2612.46533"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.46533"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes all 13 main theorems and structural propositions of arXiv:2612.46533v1
+    verbatim over pure Mathlib: Theorem 1 (kernel-trace permutation criterion),
+    Corollary 2 (even-quotient non-permutation criterion), Proposition 3 (dimension
+    relations), Theorem 4 (trace-form bilinear criterion), Theorem 5 (coprime criterion),
+    Theorem 6 (rank-1 characterization), Theorem 7 (rank-2 automorphism on ker Tr_3),
+    Theorem 8 (singular rank-2 characterization), Theorem 9 (subfield-kernel
+    characterization), Theorem 10 (trace constructions), Theorem 11 (complete subspace
+    classification for pi(u) = u^(-(q+1)), solving Chase-Lisonek Problem 3.7 for k = 1),
+    Theorem 12 (complete k = 1 structural classification), and Theorem 13 (complete
+    explicit classification for A(x) = x + x^q, k = 1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and verified on Linux with Lean v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and 3-kernel lake comparator (Lean + NanoDa + con-ron)"
+      cost:
+        wall_time: "~90 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.46533v1 TeX source using Frobenius trace sums, trace-form orthogonality, polynomial degree comparison with base-q digit expansions, and Mathlib Chevalley-Warning."
+  spend_usd: "subscription-based"
+  notes: "End-to-end pure-Mathlib formalization verified with -DwarningAsError=true and 3-kernel lake comparator."
+
+fidelity:
+  divergences: >-
+    None known. As stated in Section 2 of the paper, every F_q-linear endomorphism of
+    F_{q^n} is uniquely identified with a q-linear polynomial over F_{q^n}, so A and L
+    are formalized verbatim as K ->ₗ[F] K, subfields F_{q^m} as {x : K | x^(q^m) = x},
+    and relative traces Tr_{F_{q^n}/F_{q^m}}(x) as sum_{i < n/m} x^(q^(m*i)).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib types with zero custom definitions in Challenge.lean, zero sorry/admit/native_decide
+    outside Challenge.lean, and strictly standard axioms [propext, Quot.sound, Classical.choice].
+
+alignment:
+  namespace: "EvenCharPermPoly"
+  statements:
+    - source: "Theorem 1 (General permutation criterion via ker Tr_d)"
+      lean: "EvenCharPermPoly.perm_criterion_kernel_trace"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 2 (Non-permutation when n/d is even and null A > 0)"
+      lean: "EvenCharPermPoly.not_perm_of_even_quot_and_singular"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 3 (Dimension and rank relations)"
+      lean: "EvenCharPermPoly.finrank_relations_of_perm"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (General trace-form criterion)"
+      lean: "EvenCharPermPoly.perm_criterion_trace_form"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5 (Coprime gcd(k, n) = 1 criterion)"
+      lean: "EvenCharPermPoly.perm_criterion_coprime"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 (Complete rank-1 characterization)"
+      lean: "EvenCharPermPoly.perm_rank_one_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 7 (Rank-2 characterization on lambda ker T)"
+      lean: "EvenCharPermPoly.perm_rank_two_trace_ker_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 8 (Singular rank-2 characterization for A(x) = x + x^q + x^(q^2))"
+      lean: "EvenCharPermPoly.perm_singular_rank_two_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 9 (Subfield-kernel characterization for A(x) = x + x^(q^r))"
+      lean: "EvenCharPermPoly.perm_subfield_kernel_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 10 (Trace construction family)"
+      lean: "EvenCharPermPoly.perm_trace_construction_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 11 (Complete subspace classification for pi(u) = u^(-(q+1)))"
+      lean: "EvenCharPermPoly.pi_image_subspace_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 12 (Complete k = 1 classification of admissible (A, r))"
+      lean: "EvenCharPermPoly.perm_k1_classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 13 (Complete explicit classification for A(x) = x + x^q, k = 1)"
+      lean: "EvenCharPermPoly.perm_k1_artin_schreier_iff"
+      module: "Solution"
+      status: "proved"

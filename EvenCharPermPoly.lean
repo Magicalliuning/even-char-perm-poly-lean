@@ -1,0 +1,6 @@
+module
+
+public import EvenCharPermPoly.FiniteFieldBasics
+public import EvenCharPermPoly.GeneralCriteria
+public import EvenCharPermPoly.ExplicitCases
+public import EvenCharPermPoly.CompleteClassification
